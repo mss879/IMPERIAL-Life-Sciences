@@ -20,8 +20,55 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Imperial Life Sciences | Committed to Wellness",
-  description: "A leading importer and distributor of healthcare products in the Sri Lankan market.",
+  metadataBase: new URL("https://imperiallifesciences.com"),
+  title: "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution Sri Lanka",
+  description: "Imperial Life Sciences Pvt Ltd is a leading GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Partner with us for NMRA registration, cold-chain logistics, and island-wide medical supply.",
+  keywords: [
+    "Imperial Life Sciences",
+    "Pharmaceutical Distribution Sri Lanka",
+    "NMRA Registration",
+    "GDP Cold Chain Storage",
+    "Healthcare Importer Colombo",
+    "Medical Supplies Sri Lanka",
+    "Specialty Pharmaceuticals",
+    "Colombo Medical Logistics"
+  ],
+  alternates: {
+    canonical: "https://imperiallifesciences.com",
+  },
+  openGraph: {
+    title: "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution",
+    description: "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
+    url: "https://imperiallifesciences.com",
+    siteName: "Imperial Life Sciences",
+    images: [
+      {
+        url: "/images/hero_cleanroom.png",
+        width: 1200,
+        height: 630,
+        alt: "Imperial Life Sciences Cold Chain Cleanroom Facility",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution",
+    description: "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
+    images: ["/images/hero_cleanroom.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
