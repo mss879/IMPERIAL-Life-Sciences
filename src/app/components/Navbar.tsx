@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -34,24 +35,26 @@ export default function Navbar() {
     <>
       {/* Desktop Floating Glassmorphic Navbar */}
       <nav
-        className={`fixed left-1/2 -translate-x-1/2 w-[90%] max-w-7xl rounded-full z-50 flex justify-between items-center px-10 py-4.5 hidden md:flex transition-all duration-500 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.08),0_4px_16px_rgba(0,0,0,0.03),inset_0_1px_0_rgba(255,255,255,0.9)] ${
+        className={`fixed left-1/2 -translate-x-1/2 w-[90%] max-w-7xl rounded-full z-50 flex justify-between items-center px-6 xl:px-10 py-3 lg:py-4.5 hidden lg:flex transition-all duration-500 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.08),0_4px_16px_rgba(0,0,0,0.03),inset_0_1px_0_rgba(255,255,255,0.9)] ${
           scrolled
             ? "top-4 bg-white/80 backdrop-blur-xl border border-white/60"
             : "top-8 bg-white/95 backdrop-blur-xl border border-white/80"
         }`}
       >
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="font-headline font-bold text-xl tracking-tighter text-foreground group-hover:text-primary transition-colors">
-            IMPERIAL
-          </div>
-          <span className="text-[9px] font-bold text-primary uppercase tracking-widest leading-none mt-1">
-            Life Sciences
-          </span>
+        <Link href="/" className="flex items-center shrink-0">
+          <Image
+            src="/logo.png"
+            alt="Imperial Life Sciences Logo"
+            width={146}
+            height={50}
+            className="h-10 w-auto object-contain shrink-0"
+            priority
+          />
         </Link>
 
         {/* Navigation Links */}
-        <ul className="flex gap-8 items-center font-label">
+        <ul className="flex gap-4 xl:gap-8 items-center font-label">
           {navItems.map((item) => {
             const isActive = pathname === item.path;
             return (
@@ -79,16 +82,22 @@ export default function Navbar() {
         {/* Action Button */}
         <Link
           href="/contact"
-          className="bg-primary hover:bg-primary-dim text-white font-label font-bold text-[10px] tracking-widest uppercase px-7 py-3 rounded-full hover:scale-103 hover:shadow-md transition-all duration-350"
+          className="bg-primary hover:bg-primary-dim text-white font-label font-bold text-[10px] tracking-widest uppercase px-5 xl:px-7 py-2.5 lg:py-3 rounded-full hover:scale-103 hover:shadow-md transition-all duration-350"
         >
           Inquire
         </Link>
       </nav>
 
-      {/* Mobile TopNav Fallback */}
-      <nav className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b border-outline-variant z-50 md:hidden px-6 py-4 flex justify-between items-center">
-        <Link href="/" className="font-headline font-bold text-lg tracking-tighter text-foreground">
-          IMPERIAL
+      <nav className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b border-outline-variant z-50 lg:hidden px-6 h-16 flex justify-between items-center">
+        <Link href="/" className="flex items-center shrink-0">
+          <Image
+            src="/logo.png"
+            alt="Imperial Life Sciences Logo"
+            width={117}
+            height={40}
+            className="h-8 w-auto object-contain shrink-0"
+            priority
+          />
         </Link>
         <button
           onClick={() => setIsOpen(!isOpen)}
@@ -112,7 +121,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-14 left-0 w-full z-45 md:hidden border-b border-outline-variant bg-white/95 backdrop-blur-md overflow-hidden"
+            className="fixed top-16 left-0 w-full z-45 lg:hidden border-b border-outline-variant bg-white/95 backdrop-blur-md overflow-hidden"
           >
             <div className="px-6 py-6 space-y-3 font-label">
               {navItems.map((item) => {

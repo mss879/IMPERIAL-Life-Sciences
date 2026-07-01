@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -12,13 +13,14 @@ export default function Footer() {
           
           {/* Column 1: Brand Info (4 cols) */}
           <div className="lg:col-span-4 flex flex-col gap-6">
-            <Link href="/" className="flex items-center gap-2 group w-fit">
-              <div className="font-headline font-bold text-2xl tracking-tighter text-slate-800 group-hover:text-primary transition-colors">
-                IMPERIAL
-              </div>
-              <span className="text-[10px] font-bold text-primary uppercase tracking-widest leading-none mt-1.5">
-                Life Sciences
-              </span>
+            <Link href="/" className="flex items-center w-fit shrink-0">
+              <Image
+                src="/logo.png"
+                alt="Imperial Life Sciences Logo"
+                width={146}
+                height={50}
+                className="h-10 w-auto object-contain shrink-0"
+              />
             </Link>
             
             <p className="text-base font-body text-slate-500 max-w-sm leading-relaxed">
@@ -148,18 +150,24 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
             <p>© {new Date().getFullYear()} Imperial Life Sciences. All rights reserved.</p>
             <span className="hidden md:inline text-slate-300">|</span>
-            <p>
-              Built &amp; Designed by{" "}
-              <a 
-                href="https://www.arcai.agency" 
-                target="_blank" 
+            <p className="flex items-center gap-2.5">
+              <span>Built &amp; Designed by</span>
+              <a
+                href="https://www.arcai.agency"
+                target="_blank"
                 rel="noopener"
-                className="text-primary hover:text-primary-dim font-bold transition-all duration-300 hover:underline inline-flex items-center gap-0.5"
+                title="ARC AI — AI Automation &amp; Premium Web Design Agency"
+                aria-label="ARC AI — creators of this website (opens in a new tab)"
+                className="group inline-flex items-center bg-black hover:bg-neutral-900 px-3.5 py-1 rounded-lg shadow-sm transition-all duration-300 hover:-translate-y-0.5"
               >
-                ARC AI
-                <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
+                <Image
+                  src="/arclogo.webp"
+                  alt="ARC AI — AI Automation & Web Design Agency"
+                  width={350}
+                  height={180}
+                  className="h-5.5 w-auto opacity-95 group-hover:opacity-100 transition-opacity"
+                  priority={false}
+                />
               </a>
             </p>
           </div>

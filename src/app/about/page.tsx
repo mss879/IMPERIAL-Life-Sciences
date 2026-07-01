@@ -1,6 +1,22 @@
-"use client";
-
+import type { Metadata } from "next";
+import Image from "next/image";
 import ScrollReveal from "../components/ScrollReveal";
+
+export const metadata: Metadata = {
+  title: "About Us — Integrated Healthcare Distribution in Sri Lanka",
+  description:
+    "Imperial Life Sciences Pvt Ltd is a fully integrated importer and distributor of healthcare products in Sri Lanka. Discover our vision, mission, quality policy, and commitment to trust, transparency, and integrity.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About Imperial Life Sciences | Healthcare Distribution Sri Lanka",
+    description:
+      "A fully integrated importer and distributor of healthcare products, built on trust, transparency, and integrity across Sri Lanka.",
+    url: "https://imperiallifesciences.com/about",
+    type: "website",
+  },
+};
 
 export default function About() {
   const missionPoints = [
@@ -31,11 +47,11 @@ export default function About() {
   ];
 
   return (
-    <div className="relative w-full bg-background text-foreground font-body pb-24">
-      
+    <div className="relative w-full text-foreground font-body pb-24">
+
       {/* Background visual glows */}
-      <div className="absolute top-[5%] left-[-10%] w-[35%] h-[35%] rounded-full bg-primary-container/6 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[140px] pointer-events-none" />
+      <div className="absolute top-[5%] left-[-10%] w-[35%] h-[35%] rounded-full bg-primary-container/10 blur-[130px] pointer-events-none aurora-blob" />
+      <div className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/6 blur-[140px] pointer-events-none aurora-blob-slow" />
 
       {/* Main Container */}
       <main className="max-w-[1600px] mx-auto px-6 md:px-16 py-12 md:py-24 flex flex-col gap-24 md:gap-32">
@@ -61,10 +77,13 @@ export default function About() {
               <ScrollReveal direction="left" delay={0.15}>
                 <div className="bento-card-premium !p-0 aspect-[16/10] w-full overflow-hidden relative">
                   <div className="relative overflow-hidden w-full h-full">
-                    <img
-                      alt="Imperial HQ building in Colombo, Sri Lanka"
-                      className="w-full h-full object-cover"
+                    <Image
                       src="/images/hq.png"
+                      alt="Imperial HQ building in Colombo, Sri Lanka"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 58vw"
+                      priority={true}
                     />
                   </div>
                 </div>
@@ -158,7 +177,7 @@ export default function About() {
                   </div>
 
                   <p className="text-xl sm:text-2xl font-medium leading-relaxed italic mt-12 relative z-10 font-body text-emerald-100">
-                    "We aspire to be the first choice for dependable healthcare solutions."
+                    &ldquo;We aspire to be the first choice for dependable healthcare solutions.&rdquo;
                   </p>
                 </div>
               </ScrollReveal>

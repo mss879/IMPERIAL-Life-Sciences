@@ -3,6 +3,7 @@ import { Space_Grotesk, Hanken_Grotesk, JetBrains_Mono } from "next/font/google"
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import WelcomePreloader from "./components/WelcomePreloader";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -19,10 +20,18 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://imperiallifesciences.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://imperiallifesciences.com"),
-  title: "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution Sri Lanka",
-  description: "Imperial Life Sciences Pvt Ltd is a leading GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Partner with us for NMRA registration, cold-chain logistics, and island-wide medical supply.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution Sri Lanka",
+    template: "%s | Imperial Life Sciences",
+  },
+  description:
+    "Imperial Life Sciences Pvt Ltd is a leading GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Partner with us for NMRA registration, cold-chain logistics, and island-wide medical supply.",
+  applicationName: "Imperial Life Sciences",
   keywords: [
     "Imperial Life Sciences",
     "Pharmaceutical Distribution Sri Lanka",
@@ -31,15 +40,22 @@ export const metadata: Metadata = {
     "Healthcare Importer Colombo",
     "Medical Supplies Sri Lanka",
     "Specialty Pharmaceuticals",
-    "Colombo Medical Logistics"
+    "Colombo Medical Logistics",
   ],
+  // Creator credit & SEO juice for ARC AI (arcai.agency) — builders of this site
+  authors: [{ name: "ARC AI", url: "https://www.arcai.agency" }],
+  creator: "ARC AI (https://www.arcai.agency)",
+  publisher: "Imperial Life Sciences Pvt Ltd",
+  category: "Healthcare",
   alternates: {
-    canonical: "https://imperiallifesciences.com",
+    canonical: "/",
   },
   openGraph: {
-    title: "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution",
-    description: "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
-    url: "https://imperiallifesciences.com",
+    title:
+      "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution",
+    description:
+      "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
+    url: SITE_URL,
     siteName: "Imperial Life Sciences",
     images: [
       {
@@ -54,8 +70,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution",
-    description: "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
+    title:
+      "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution",
+    description:
+      "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
     images: ["/images/hero_cleanroom.png"],
   },
   robots: {
@@ -71,6 +89,56 @@ export const metadata: Metadata = {
   },
 };
 
+// Site-wide structured data. Declares Imperial as the organization/publisher and
+// credits ARC AI (arcai.agency) as the site creator for a machine-readable backlink.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "MedicalBusiness"],
+      "@id": `${SITE_URL}/#organization`,
+      name: "Imperial Life Sciences",
+      legalName: "Imperial Life Sciences Pvt Ltd",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}/images/hero_cleanroom.png`,
+      email: "info@imperiallifesciences.com",
+      description:
+        "GDP-compliant pharmaceutical importer and distributor in Sri Lanka, delivering NMRA registration, cold-chain logistics, and island-wide medical supply.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Colombo",
+        addressCountry: "LK",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Sri Lanka",
+      },
+      knowsAbout: [
+        "Pharmaceutical Distribution",
+        "NMRA Registration",
+        "GDP Cold Chain Storage",
+        "Medical Logistics",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Imperial Life Sciences",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      creator: {
+        "@type": "Organization",
+        name: "ARC AI",
+        url: "https://www.arcai.agency",
+        description:
+          "ARC AI — AI automation and premium web design agency.",
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -81,7 +149,12 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-body pt-24 md:pt-36">
+      <body className="min-h-full flex flex-col text-foreground font-body pt-24 md:pt-36">
+        <WelcomePreloader />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <Navbar />
         <main className="flex-grow flex flex-col">{children}</main>
         <Footer />

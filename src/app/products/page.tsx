@@ -1,7 +1,30 @@
-"use client";
-
+import type { Metadata } from "next";
 import ScrollReveal from "../components/ScrollReveal";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Products & Services — Pharmaceutical Distribution & Logistics",
+  description:
+    "Explore Imperial Life Sciences' pharmaceutical portfolio and services: NMRA registration, importation & clearing, GDP-compliant warehousing, supply chain management, and island-wide distribution across Sri Lanka.",
+  keywords: [
+    "Pharmaceutical Registration Sri Lanka",
+    "GDP Warehousing",
+    "Importation and Clearing",
+    "Cost-Effective Generics",
+    "Specialty Pharmaceuticals",
+    "Island-wide Distribution",
+  ],
+  alternates: {
+    canonical: "/products",
+  },
+  openGraph: {
+    title: "Products & Services | Imperial Life Sciences",
+    description:
+      "Pharmaceutical registration, GDP warehousing, importation, and island-wide distribution across Sri Lanka's public and private healthcare channels.",
+    url: "https://imperiallifesciences.com/products",
+    type: "website",
+  },
+};
 
 export default function Products() {
   const serviceDetails = [
@@ -81,11 +104,11 @@ export default function Products() {
   ];
 
   return (
-    <div className="relative w-full bg-background text-foreground font-body pb-24">
-      
+    <div className="relative w-full text-foreground font-body pb-24">
+
       {/* Background glowing gradients */}
-      <div className="absolute top-[15%] left-[-10%] w-[45%] h-[45%] rounded-full bg-primary-container/6 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/4 blur-[140px] pointer-events-none" />
+      <div className="absolute top-[15%] left-[-10%] w-[45%] h-[45%] rounded-full bg-primary-container/10 blur-[130px] pointer-events-none aurora-blob" />
+      <div className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/6 blur-[140px] pointer-events-none aurora-blob-slow" />
 
       {/* Main Container */}
       <main className="max-w-[1600px] mx-auto px-6 md:px-16 py-12 md:py-24 flex flex-col gap-24 md:gap-32">
