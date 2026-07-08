@@ -1,29 +1,83 @@
 import type { Metadata } from "next";
 import ScrollReveal from "../components/ScrollReveal";
 import Link from "next/link";
+import { SITE_URL, baseOpenGraph } from "../shared-metadata";
 
 export const metadata: Metadata = {
-  title: "Products & Services — Pharmaceutical Distribution & Logistics",
+  title: "Services — NMRA Registration, Import Clearing & GDP Warehousing",
   description:
-    "Explore Imperial Life Sciences' pharmaceutical portfolio and services: NMRA registration, importation & clearing, GDP-compliant warehousing, supply chain management, and island-wide distribution across Sri Lanka.",
+    "Imperial Life Sciences' pharmaceutical services and portfolio: NMRA registration, importation & clearing, GDP-compliant warehousing, supply-chain management, promotions, and specialty product categories in Sri Lanka.",
   keywords: [
     "Pharmaceutical Registration Sri Lanka",
-    "GDP Warehousing",
+    "NMRA Dossier Submission",
+    "GDP Warehousing Colombo",
     "Importation and Clearing",
-    "Cost-Effective Generics",
+    "Pharmaceutical Supply Chain Management",
     "Specialty Pharmaceuticals",
-    "Island-wide Distribution",
   ],
   alternates: {
     canonical: "/products",
   },
   openGraph: {
-    title: "Products & Services | Imperial Life Sciences",
+    title: "Pharmaceutical Services & Product Portfolio | Imperial Life Sciences",
     description:
-      "Pharmaceutical registration, GDP warehousing, importation, and island-wide distribution across Sri Lanka's public and private healthcare channels.",
-    url: "https://imperiallifesciences.com/products",
+      "NMRA registration, import clearing, GDP warehousing, supply-chain management, and specialty product categories across Sri Lanka's healthcare channels.",
+    url: `${SITE_URL}/products`,
     type: "website",
+    ...baseOpenGraph,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pharmaceutical Services & Product Portfolio | Imperial Life Sciences",
+    description:
+      "NMRA registration, import clearing, GDP warehousing, supply-chain management, and specialty product categories across Sri Lanka's healthcare channels.",
+    images: ["/og/og-default.jpg"],
+  },
+};
+
+// Service names/descriptions mirrored for structured data (kept in sync with
+// the `serviceDetails` rendered below).
+const serviceList = [
+  "Pharmaceutical Registration",
+  "Importation & Clearing",
+  "GDP-Compliant Warehousing",
+  "Supply Chain Management",
+  "Promotions & Marketing",
+  "Island-wide Distribution",
+];
+
+const productsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}/products#webpage`,
+      url: `${SITE_URL}/products`,
+      name: "Pharmaceutical Services & Product Portfolio",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "OfferCatalog",
+      name: "Pharmaceutical Services",
+      itemListElement: serviceList.map((name) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name,
+          provider: { "@id": `${SITE_URL}/#organization` },
+          areaServed: { "@type": "Country", name: "Sri Lanka" },
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Products & Services", item: `${SITE_URL}/products` },
+      ],
+    },
+  ],
 };
 
 export default function Products() {
@@ -104,7 +158,11 @@ export default function Products() {
   ];
 
   return (
-    <div className="relative w-full text-foreground font-body pb-24">
+    <div className="relative w-full overflow-x-clip text-foreground font-body pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productsJsonLd) }}
+      />
 
       {/* Background glowing gradients */}
       <div className="absolute top-[15%] left-[-10%] w-[45%] h-[45%] rounded-full bg-primary-container/10 blur-[130px] pointer-events-none aurora-blob" />
@@ -122,7 +180,7 @@ export default function Products() {
                   What We Offer
                 </span>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-headline font-bold text-slate-800 mt-6 tracking-tight leading-[1.05]">
-                  Products &amp; Distribution
+                  Pharmaceutical Products &amp; Services
                 </h1>
               </ScrollReveal>
             </div>

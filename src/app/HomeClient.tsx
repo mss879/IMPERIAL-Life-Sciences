@@ -24,9 +24,9 @@ export default function HomeClient() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const heroImages = [
-    "/images/hero_cleanroom.png",
-    "/images/hero_warehouse.png",
-    "/images/hero_distribution.png"
+    "/images/hero_cleanroom.webp",
+    "/images/hero_warehouse.webp",
+    "/images/hero_distribution.webp"
   ];
 
   useEffect(() => {
@@ -162,7 +162,8 @@ export default function HomeClient() {
                 fill
                 className="object-cover object-center"
                 sizes="100vw"
-                priority={true}
+                priority={currentImageIndex === 0}
+                unoptimized
               />
             </motion.div>
           </AnimatePresence>
@@ -176,7 +177,7 @@ export default function HomeClient() {
           
           {/* Heading */}
           <ScrollReveal delay={0.2}>
-            <h1 className="font-headline text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-white">
+            <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-white">
               Welcome to <br />
               Imperial Life Sciences
             </h1>
@@ -243,12 +244,12 @@ export default function HomeClient() {
                       className="absolute inset-0 w-full h-[125%]"
                     >
                       <Image
-                        src="/images/warehouse.png"
-                        alt="Cold chain warehousing"
+                        src="/images/warehouse.webp"
+                        alt="GDP-compliant cold-chain pharmaceutical warehouse"
                         fill
                         className="object-cover transition-transform duration-700 group-hover/about:scale-103"
                         sizes="(max-width: 768px) 100vw, 58vw"
-                        priority={true}
+                        loading="lazy"
                       />
                     </motion.div>
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent pointer-events-none" />
@@ -368,15 +369,15 @@ export default function HomeClient() {
             {/* Block D: Headquarters Building Image - 5 Cols */}
             <div className="lg:col-span-5 flex">
               <ScrollReveal direction="left" delay={0.15} className="w-full flex">
-                <div className="bento-card-premium bg-surface-lowest !p-0 overflow-hidden h-[300px] relative group/hq flex-1 flex">
+                <div className="bento-card-premium bg-surface-lowest !p-0 overflow-hidden h-[300px] lg:h-auto relative group/hq flex-1 flex">
                   <div className="relative overflow-hidden w-full h-full flex-1">
                     <Image
-                      alt="Imperial HQ building in Colombo"
+                      alt="Imperial Life Sciences head office building in Colombo"
                       className="object-cover transition-transform duration-700 group-hover/hq:scale-103"
-                      src="/images/hq.png"
+                      src="/images/hq.webp"
                       fill
                       sizes="(max-width: 768px) 100vw, 42vw"
-                      priority={true}
+                      loading="lazy"
                     />
                   </div>
                 </div>
@@ -441,17 +442,17 @@ export default function HomeClient() {
               <div className="bento-card-premium bg-surface-lowest !p-0 overflow-hidden flex-grow relative group/logistics flex">
                 <div className="relative overflow-hidden w-full h-full flex-1 min-h-[220px]">
                   <Image
-                    alt="Pharmaceutical logistics in Sri Lanka"
+                    alt="Temperature-controlled pharmaceutical distribution fleet in Sri Lanka"
                     className="object-cover transition-transform duration-700 group-hover/logistics:scale-103"
-                    src="/images/logistics.png"
+                    src="/images/logistics.webp"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    priority={true}
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/10 to-transparent pointer-events-none" />
 
                   <div className="absolute bottom-6 left-6 right-6">
-                    <span className="text-[9px] font-label font-bold text-emerald-300 tracking-widest uppercase block mb-1">
+                    <span className="text-[9px] font-label font-bold text-emerald-200 tracking-widest uppercase block mb-1">
                       LOGISTICS VEHICLES
                     </span>
                     <p className="font-headline font-bold text-white text-sm leading-snug">
@@ -562,6 +563,7 @@ export default function HomeClient() {
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,255,255,0.08),rgba(0,0,0,0))] pointer-events-none" />
                     <button
                       onClick={() => setOpenService(isOpen ? null : index)}
+                      aria-expanded={isOpen}
                       className="w-full text-left p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 focus:outline-none cursor-pointer relative z-10"
                     >
                       <div className="flex items-center gap-6 sm:gap-8">
@@ -570,7 +572,7 @@ export default function HomeClient() {
                           {svc.num}
                         </div>
                         <div>
-                          <span className="text-[9px] font-label font-bold text-emerald-300 tracking-widest uppercase block mb-1">
+                          <span className="text-[9px] font-label font-bold text-emerald-200 tracking-widest uppercase block mb-1">
                             {svc.tag}
                           </span>
                           <h3 className="text-xl sm:text-2xl font-headline font-bold text-white">
@@ -705,6 +707,7 @@ export default function HomeClient() {
                   <div className="bg-white border border-slate-200/30 shadow-sm overflow-hidden rounded-2xl hover:border-slate-300/60 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : index)}
+                      aria-expanded={isOpen}
                       className="w-full text-left p-7 flex justify-between items-center gap-6 focus:outline-none"
                     >
                       <span className="font-headline font-bold text-sm sm:text-base text-slate-800">

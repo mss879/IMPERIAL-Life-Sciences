@@ -81,6 +81,21 @@ body::before {
   border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
+/* Visible keyboard focus for all interactive controls (WCAG 2.4.7).
+   Unlayered so it beats Tailwind's layered `focus:outline-none` utilities,
+   while only showing for keyboard/AT users via :focus-visible. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 /* Premium Design System Additions */
 .bento-card-premium {
   background-color: var(--surface-container-lowest);
@@ -203,6 +218,21 @@ body::before {
   animation-delay: 2s;
 }
 
+/* Blinking caret for the preloader "Welcome" typewriter */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.preloader-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   body::before,
@@ -210,6 +240,7 @@ body::before {
   .aurora-blob-slow,
   .animate-gentle-float,
   .pulse-mint-indicator,
+  .preloader-caret,
   .sheen-card::after {
     animation: none !important;
   }

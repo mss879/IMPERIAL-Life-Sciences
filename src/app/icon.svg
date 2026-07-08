@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Imperial Life Sciences">
+  <defs>
+    <linearGradient id="tile" x1="256" y1="0" x2="256" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a9d6b"/>
+      <stop offset="0.55" stop-color="#006947"/>
+      <stop offset="1" stop-color="#00432e"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="256" cy="96" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="capsule">
+      <rect x="214" y="112" width="84" height="288" rx="42" ry="42"/>
+    </clipPath>
+  </defs>
+
+  <!-- Brand squircle tile -->
+  <rect width="512" height="512" rx="116" fill="url(#tile)"/>
+  <rect width="512" height="512" rx="116" fill="url(#sheen)"/>
+
+  <!-- Capsule / "I" monogram: white top, mint base, split by a seam -->
+  <g clip-path="url(#capsule)">
+    <rect x="206" y="106" width="100" height="147" fill="#ffffff"/>
+    <rect x="206" y="259" width="100" height="147" fill="#69f6b8"/>
+  </g>
+  <!-- Soft rim to lift the capsule off the tile -->
+  <rect x="214" y="112" width="84" height="288" rx="42" ry="42" fill="none" stroke="#00301f" stroke-opacity="0.18" stroke-width="4"/>
+</svg>

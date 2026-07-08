@@ -23,7 +23,7 @@ export default function ContactClient() {
   };
 
   return (
-    <div className="relative w-full text-foreground font-body pb-24">
+    <div className="relative w-full overflow-x-clip text-foreground font-body pb-24">
 
       {/* Background glowing gradients */}
       <div className="absolute top-[10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary-container/10 blur-[120px] pointer-events-none aurora-blob" />

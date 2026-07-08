@@ -1,21 +1,52 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import ScrollReveal from "../components/ScrollReveal";
+import { SITE_URL, baseOpenGraph } from "../shared-metadata";
 
 export const metadata: Metadata = {
-  title: "About Us — Integrated Healthcare Distribution in Sri Lanka",
+  title: "About Us — Our Vision, Mission & Quality Policy",
   description:
-    "Imperial Life Sciences Pvt Ltd is a fully integrated importer and distributor of healthcare products in Sri Lanka. Discover our vision, mission, quality policy, and commitment to trust, transparency, and integrity.",
+    "Get to know Imperial Life Sciences Pvt Ltd, a fully integrated healthcare company in Colombo. Discover our corporate vision, mission, quality policy, and team-led CSR built on trust, transparency, and integrity.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Imperial Life Sciences | Healthcare Distribution Sri Lanka",
+    title: "About Imperial Life Sciences — Vision, Mission & Values",
     description:
-      "A fully integrated importer and distributor of healthcare products, built on trust, transparency, and integrity across Sri Lanka.",
-    url: "https://imperiallifesciences.com/about",
+      "A fully integrated healthcare company in Colombo, Sri Lanka, built on trust, transparency, and integrity.",
+    url: `${SITE_URL}/about`,
     type: "website",
+    ...baseOpenGraph,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Imperial Life Sciences — Vision, Mission & Values",
+    description:
+      "A fully integrated healthcare company in Colombo, Sri Lanka, built on trust, transparency, and integrity.",
+    images: ["/og/og-default.jpg"],
+  },
+};
+
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${SITE_URL}/about#webpage`,
+      url: `${SITE_URL}/about`,
+      name: "About Imperial Life Sciences",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+      primaryImageOfPage: `${SITE_URL}/og/og-default.jpg`,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+      ],
+    },
+  ],
 };
 
 export default function About() {
@@ -47,7 +78,11 @@ export default function About() {
   ];
 
   return (
-    <div className="relative w-full text-foreground font-body pb-24">
+    <div className="relative w-full overflow-x-clip text-foreground font-body pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
 
       {/* Background visual glows */}
       <div className="absolute top-[5%] left-[-10%] w-[35%] h-[35%] rounded-full bg-primary-container/10 blur-[130px] pointer-events-none aurora-blob" />
@@ -78,12 +113,12 @@ export default function About() {
                 <div className="bento-card-premium !p-0 aspect-[16/10] w-full overflow-hidden relative">
                   <div className="relative overflow-hidden w-full h-full">
                     <Image
-                      src="/images/hq.png"
-                      alt="Imperial HQ building in Colombo, Sri Lanka"
+                      src="/images/hq.webp"
+                      alt="Imperial Life Sciences head office building in Colombo, Sri Lanka"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, 58vw"
-                      priority={true}
+                      priority
                     />
                   </div>
                 </div>

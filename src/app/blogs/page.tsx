@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ScrollReveal from "../components/ScrollReveal";
 import { blogPosts } from "./blog-data";
+import { SITE_URL, baseOpenGraph } from "../shared-metadata";
 
 export const metadata: Metadata = {
   title: "Healthcare Insights & Pharmaceutical Blogs",
@@ -15,14 +16,43 @@ export const metadata: Metadata = {
     title: "Healthcare Insights & Pharmaceutical Blogs | Imperial Life Sciences",
     description:
       "Expert insights on Sri Lankan pharmaceutical regulations, NMRA approvals, GDP cold-chain compliance, and niche medical therapies.",
-    url: "https://imperiallifesciences.com/blogs",
+    url: `${SITE_URL}/blogs`,
     type: "website",
+    ...baseOpenGraph,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Healthcare Insights & Pharmaceutical Blogs | Imperial Life Sciences",
+    description:
+      "Expert insights on Sri Lankan pharmaceutical regulations, NMRA approvals, GDP cold-chain compliance, and niche medical therapies.",
+    images: ["/og/og-default.jpg"],
+  },
+};
+
+const blogListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${SITE_URL}/blogs#blog`,
+  name: "Imperial Life Sciences — Healthcare Insights",
+  url: `${SITE_URL}/blogs`,
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  blogPost: blogPosts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    url: `${SITE_URL}/blogs/${post.slug}`,
+    datePublished: new Date(post.date).toISOString(),
+    image: `${SITE_URL}${post.image}`,
+    articleSection: post.category,
+  })),
 };
 
 export default function Blogs() {
   return (
-    <div className="relative w-full text-foreground font-body pb-24">
+    <div className="relative w-full overflow-x-clip text-foreground font-body pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogListJsonLd) }}
+      />
 
       {/* Background glowing gradients */}
       <div className="absolute top-[10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary-container/10 blur-[120px] pointer-events-none aurora-blob" />
@@ -70,7 +100,7 @@ export default function Blogs() {
                           fill
                           className="object-cover transition-transform duration-500 group-hover:scale-103"
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          priority={true}
+                          loading="lazy"
                         />
                       </div>
 

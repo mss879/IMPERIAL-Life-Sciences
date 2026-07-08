@@ -7,6 +7,11 @@ import { blogPosts, blogPostsBySlug } from "../blog-data";
 
 const SITE_URL = "https://imperiallifesciences.com";
 
+// Each display image (/images/<name>.webp) has a matching 1200x630 social
+// card at /og/<name>.jpg generated at build-prep time.
+const ogCardFor = (image: string) =>
+  image.replace("/images/", "/og/").replace(".webp", ".jpg");
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
@@ -28,6 +33,7 @@ export async function generateMetadata({
 
   const url = `${SITE_URL}/blogs/${post.slug}`;
   const publishedTime = new Date(post.date).toISOString();
+  const ogCard = ogCardFor(post.image);
 
   return {
     title: post.title,
@@ -41,16 +47,18 @@ export async function generateMetadata({
       description: post.excerpt,
       url,
       type: "article",
+      siteName: "Imperial Life Sciences",
+      locale: "en_US",
       publishedTime,
       section: post.category,
       authors: ["Imperial Life Sciences"],
-      images: [{ url: post.image, width: 1200, height: 675, alt: post.title }],
+      images: [{ url: ogCard, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: [post.image],
+      images: [ogCard],
     },
   };
 }
@@ -75,7 +83,7 @@ export default async function BlogPostDetail({
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: `${SITE_URL}${post.image}`,
+    image: `${SITE_URL}${ogCardFor(post.image)}`,
     datePublished: publishedTime,
     dateModified: publishedTime,
     articleSection: post.category,
@@ -96,7 +104,7 @@ export default async function BlogPostDetail({
   };
 
   return (
-    <div className="relative w-full text-foreground font-body pb-24">
+    <div className="relative w-full overflow-x-clip text-foreground font-body pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}

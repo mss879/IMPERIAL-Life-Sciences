@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WelcomePreloader from "./components/WelcomePreloader";
+import { ogImages } from "./shared-metadata";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution Sri Lanka",
+      "Imperial Life Sciences | Pharmaceutical Importer & Distributor in Sri Lanka",
     template: "%s | Imperial Life Sciences",
   },
   description:
@@ -57,14 +58,7 @@ export const metadata: Metadata = {
       "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
     url: SITE_URL,
     siteName: "Imperial Life Sciences",
-    images: [
-      {
-        url: "/images/hero_cleanroom.png",
-        width: 1200,
-        height: 630,
-        alt: "Imperial Life Sciences Cold Chain Cleanroom Facility",
-      },
-    ],
+    images: ogImages,
     locale: "en_US",
     type: "website",
   },
@@ -74,7 +68,7 @@ export const metadata: Metadata = {
       "Imperial Life Sciences | Premium Healthcare & Pharmaceutical Distribution",
     description:
       "GDP-compliant pharmaceutical importer and distributor in Sri Lanka. Securing the healthcare supply chain with absolute compliance and integrity.",
-    images: ["/images/hero_cleanroom.png"],
+    images: ["/og/og-default.jpg"],
   },
   robots: {
     index: true,
@@ -89,6 +83,16 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#edf6ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#006947" },
+  ],
+};
+
 // Site-wide structured data. Declares Imperial as the organization/publisher and
 // credits ARC AI (arcai.agency) as the site creator for a machine-readable backlink.
 const structuredData = {
@@ -100,8 +104,8 @@ const structuredData = {
       name: "Imperial Life Sciences",
       legalName: "Imperial Life Sciences Pvt Ltd",
       url: SITE_URL,
-      logo: `${SITE_URL}/logo.png`,
-      image: `${SITE_URL}/images/hero_cleanroom.png`,
+      logo: `${SITE_URL}/icon-512.png`,
+      image: `${SITE_URL}/og/og-default.jpg`,
       email: "info@imperiallifesciences.com",
       description:
         "GDP-compliant pharmaceutical importer and distributor in Sri Lanka, delivering NMRA registration, cold-chain logistics, and island-wide medical supply.",
@@ -109,6 +113,13 @@ const structuredData = {
         "@type": "PostalAddress",
         addressLocality: "Colombo",
         addressCountry: "LK",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "info@imperiallifesciences.com",
+        areaServed: "LK",
+        availableLanguage: ["en", "si", "ta"],
       },
       areaServed: {
         "@type": "Country",

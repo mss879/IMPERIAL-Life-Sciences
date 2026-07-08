@@ -5,9 +5,9 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="w-full py-24 px-6 md:px-16 border-t border-slate-200/45 bg-surface-lowest mt-24 relative z-10 text-slate-600">
-      <div className="max-w-[1600px] mx-auto flex flex-col gap-16">
-        
+    <footer className="w-full border-t border-slate-200/45 bg-surface-lowest mt-24 relative z-10 text-slate-600">
+      <div className="max-w-[1600px] mx-auto flex flex-col gap-16 px-6 md:px-16 pt-24 pb-16">
+
         {/* Top Section: Multi-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           
@@ -15,7 +15,7 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col gap-6">
             <Link href="/" className="flex items-center w-fit shrink-0">
               <Image
-                src="/logo.png"
+                src="/logo.webp"
                 alt="Imperial Life Sciences Logo"
                 width={146}
                 height={50}
@@ -142,42 +142,46 @@ export default function Footer() {
 
         </div>
 
-        {/* Divider */}
-        <div className="w-full h-px bg-slate-200/60" />
+      </div>
 
-        {/* Bottom Section: Copyright, Backlink & Legal */}
-        <div className="flex flex-col lg:flex-row justify-between items-center gap-6 text-xs text-slate-400 font-body">
+      {/* Black bottom bar: copyright, ARC AI dofollow backlink & legal.
+          Sits directly on black — the ARC AI logo needs no separate container. */}
+      <div className="bg-black px-6 md:px-16 py-8">
+        <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row justify-between items-center gap-6 text-xs text-slate-400 font-body">
           <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
             <p>© {new Date().getFullYear()} Imperial Life Sciences. All rights reserved.</p>
-            <span className="hidden md:inline text-slate-300">|</span>
-            <p className="flex items-center gap-2.5">
-              <span>Built &amp; Designed by</span>
+            <span className="hidden md:inline text-neutral-700">|</span>
+            <p className="flex flex-wrap items-center justify-center gap-2">
+              <span className="text-slate-400">Built &amp; Designed by</span>
+              {/* Dofollow, site-wide backlink to ARC AI (arcai.agency). Keyword-rich
+                  alt doubles as the anchor text for an image link; no rel="nofollow". */}
               <a
                 href="https://www.arcai.agency"
                 target="_blank"
                 rel="noopener"
                 title="ARC AI — AI Automation &amp; Premium Web Design Agency"
-                aria-label="ARC AI — creators of this website (opens in a new tab)"
-                className="group inline-flex items-center bg-black hover:bg-neutral-900 px-3.5 py-1 rounded-lg shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 font-semibold text-white hover:text-primary-container transition-colors duration-300"
               >
                 <Image
                   src="/arclogo.webp"
-                  alt="ARC AI — AI Automation & Web Design Agency"
+                  alt="ARC AI — AI Automation &amp; Premium Web Design Agency"
                   width={350}
                   height={180}
-                  className="h-5.5 w-auto opacity-95 group-hover:opacity-100 transition-opacity"
+                  className="h-6 w-auto opacity-95 group-hover:opacity-100 transition-opacity"
                   priority={false}
                 />
+                <span className="sr-only">
+                  ARC AI — AI automation and premium web design agency
+                </span>
               </a>
             </p>
           </div>
 
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
           </div>
         </div>
-
       </div>
     </footer>
   );

@@ -44,7 +44,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0">
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt="Imperial Life Sciences Logo"
             width={146}
             height={50}
@@ -91,7 +91,7 @@ export default function Navbar() {
       <nav className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b border-outline-variant z-50 lg:hidden px-6 h-16 flex justify-between items-center">
         <Link href="/" className="flex items-center shrink-0">
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt="Imperial Life Sciences Logo"
             width={117}
             height={40}
@@ -101,9 +101,12 @@ export default function Navbar() {
         </Link>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="p-1 text-primary focus:outline-none"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          className="p-1 text-primary rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             {isOpen ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             ) : (
@@ -117,11 +120,12 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-16 left-0 w-full z-45 lg:hidden border-b border-outline-variant bg-white/95 backdrop-blur-md overflow-hidden"
+            className="fixed top-16 left-0 w-full z-40 lg:hidden border-b border-outline-variant bg-white/95 backdrop-blur-md overflow-hidden"
           >
             <div className="px-6 py-6 space-y-3 font-label">
               {navItems.map((item) => {
